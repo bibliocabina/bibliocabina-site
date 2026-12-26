@@ -1,0 +1,10 @@
+# Intestazioni HTTP di Cloudflare Pages (non è una pagina del sito: non viene pubblicato).
+# La CSP ammette solo: file del sito, lo script inline della home (per hash), il database Supabase
+# del catalogo e la mappa OpenStreetMap. Se cambi lo script inline di index.html, aggiorna l'hash qui.
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-d9OiKKNC0iGkPHIfSFyu5PHtwEmhWE18Gv1FrACWLQg='; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://kbacpvylupvwlesjpulw.supabase.co; frame-src https://www.openstreetmap.org; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests

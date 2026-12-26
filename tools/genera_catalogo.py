@@ -98,7 +98,7 @@ def e(testo):
 
 def copertina(g, prefisso):
     if not g["img"]:
-        return f'<span class="cover cover-text"><span>{e(g["titolo"])}</span></span>'
+        return f'<span class="cover cover-text" aria-hidden="true"><span>{e(g["titolo"])}</span></span>'
     return (f'<span class="cover cover-photo"><img src="{e(prefisso + g["img"])}" '
             f'alt="Copertina di {e(g["titolo"])}" loading="lazy" decoding="async"></span>')
 

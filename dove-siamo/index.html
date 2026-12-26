@@ -88,6 +88,14 @@
           <p>Hai libri da donare, un'idea o vuoi dare una mano? Scrivici.</p>
           <p><a class="mail-link" href="mailto:bibliocabina@yahoo.com">bibliocabina@yahoo.com</a></p>
         </li>
+        <li class="card map-card" data-mappa data-embed="https://www.openstreetmap.org/export/embed.html?bbox=13.8201%2C41.2988%2C13.8261%2C41.3018&amp;layer=mapnik&amp;marker=41.300278%2C13.823111" data-titolo="Mappa con la posizione della Bibliocabina, in Piazza Francesco Petronio a Castelforte">
+          <svg class="ico"><use href="#i-pin"/></svg>
+          <h2>Sulla mappa</h2>
+          <p>La mappa si carica solo quando la apri: il sito non contatta servizi esterni a ogni visita.</p>
+          <button class="btn btn-outline" type="button" hidden>Mostra la mappa</button>
+          <noscript><p><a href="https://www.openstreetmap.org/?mlat=41.300278&amp;mlon=13.823111#map=18/41.300278/13.823111" target="_blank" rel="noopener noreferrer">Apri su OpenStreetMap</a></p></noscript>
+          <div class="map-slot"></div>
+        </li>
       </ul>
     </section>
   </main>
@@ -96,16 +104,17 @@
     <hr class="rule">
     <div class="foot-row">
       <figure class="foot-logo">
-        <img src="../assets/Logo-TPM-APS-Aurunco.png" width="336" height="114" alt="Logo di Teniamoci per Mano APS, Distretto Aurunco" decoding="async">
+        <img src="../assets/Logo-TPM-APS-Aurunco.png" width="336" height="114" alt="Logo di Teniamoci per Mano APS, Distretto Aurunco" loading="lazy" decoding="async">
       </figure>
       <ul class="foot-social" aria-label="Seguici sui social">
-        <li><a href="https://www.instagram.com/invites/contact/?utm_content=scoolyx&amp;exln=1ppq2omgncle7" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg class="ico"><use href="#i-instagram"/></svg></a></li>
-        <li><a href="https://www.facebook.com/share/1FbUaeCJua/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg class="ico"><use href="#i-facebook"/></svg></a></li>
+        <li><a href="https://www.instagram.com/invites/contact/?utm_content=scoolyx&amp;exln=1ppq2omgncle7" target="_blank" rel="noopener noreferrer" aria-label="Seguici su Instagram (si apre in una nuova scheda)"><svg class="ico"><use href="#i-instagram"/></svg></a></li>
+        <li><a href="https://www.facebook.com/share/1FbUaeCJua/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Seguici su Facebook (si apre in una nuova scheda)"><svg class="ico"><use href="#i-facebook"/></svg></a></li>
       </ul>
     </div>
   </footer>
 </div>
 
 <script src="../assets/menu.js" defer></script>
+<script src="../assets/mappa.js" defer></script>
 </body>
 </html>
