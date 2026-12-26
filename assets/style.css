@@ -96,6 +96,8 @@ h1:focus { outline: none; }
 .photo-pair img { display: block; min-width: 0; height: auto; border-radius: 16px; }
 .photo-pair .ph-cabina { flex: 0.75 1 0; }      /* 960 x 1280 */
 .photo-pair .ph-dipinta { flex: 0.5563 1 0; }   /* 890 x 1600 */
+.photo-pair picture { display: contents; }      /* le regole flex restano sull'immagine */
+.photo-pair source { display: none; }          /* senza questa, ogni source è un blocco vuoto nel flex */
 
 .acts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; text-align: center; }
 .act { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; padding: 0.25rem; text-decoration: none; font-size: 1.0625rem; line-height: 1.3; }
@@ -157,6 +159,10 @@ h1:focus { outline: none; }
 .card > .btn { grid-column: 2; justify-self: start; margin-top: 0.5rem; }
 .card .mail-link { color: var(--ink); font-weight: 600; font-size: clamp(0.84rem, 4.4vw, 1rem); display: inline-block; padding: 0.85rem 0; margin: -0.85rem 0; text-decoration: underline; text-underline-offset: 0.2em; overflow-wrap: anywhere; }
 .card .mail-link:hover { color: var(--red); }
+.btn[hidden] { display: none; }
+.card .map-slot { grid-column: 1 / -1; }
+.card .map-slot:not(:empty) { margin-top: 0.75rem; }
+.map-frame { display: block; width: 100%; aspect-ratio: 4 / 3; border: 0; border-radius: 12px; background: var(--white); }
 .page .card h2 { font-size: 1.25rem; line-height: 1.25; }
 .card p { color: var(--muted); line-height: 1.45; }
 

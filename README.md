@@ -9,6 +9,7 @@ La copia su GitHub Pages (bibliocabina.github.io/bibliocabina-site) dichiara lo 
 - `index.html` e le cartelle `chi-siamo/`, `catalogo/`, `come-funziona/`, `dove-siamo/`, `contatti/`: una pagina per cartella
 - `assets/`: stile (`style.css`), menu (`menu.js`), catalogo (`catalogo.js`), font Inter, immagini, `copertine/`
 - `sitemap.xml` e `robots.txt`: la sitemap va aggiornata (`lastmod`) quando cambia una pagina
+- `_headers`: intestazioni di sicurezza di Cloudflare Pages (vedi sotto); `assets/mappa.js`: mappa di Dove siamo
 
 ## Catalogo dei libri
 
@@ -37,3 +38,17 @@ L'ISBN da solo non identifica un libro: nelle collane diversi titoli possono con
 
 La chiave nel file `catalogo.js` è la chiave pubblica del database: può solo leggere i libri
 (la sicurezza è nelle regole della tabella). La chiave segreta non va mai messa nel sito.
+
+## Intestazioni di sicurezza (`_headers`)
+
+Cloudflare Pages legge `_headers` e lo applica a tutte le pagine (GitHub Pages lo ignora). La Content-Security-Policy
+ammette solo i file del sito, il database Supabase del catalogo (`connect-src`) e la mappa OpenStreetMap (`frame-src`).
+Lo script inline in `index.html` (reindirizzo dei vecchi link con `#`) è ammesso con il suo hash SHA-256:
+se lo modifichi, ricalcola l'hash e aggiorna `_headers`, altrimenti il browser lo blocca.
+Se aggiungi un servizio esterno (statistiche, font, mappe) va aggiunto anche lì.
+
+## Immagini
+
+Le foto principali hanno una versione ridotta in WebP con ripiego JPEG (`*-720.*`, `*-480.*`, usate con `<picture>`);
+gli originali restano per l'anteprima sui social (`og:image`). Le copertine in `assets/copertine/` sono larghe 300 px:
+un file più grande pesa sul catalogo senza che si veda la differenza.

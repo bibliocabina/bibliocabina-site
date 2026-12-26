@@ -77,6 +77,7 @@
 
   function copertinaTesto(titolo) {
     var s = el('span', 'cover cover-text');
+    s.setAttribute('aria-hidden', 'true'); // il titolo è già nel testo accanto
     s.appendChild(el('span', null, titolo));
     return s;
   }
